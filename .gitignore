@@ -1,0 +1,57 @@
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+.conda/
+
+# Environment variables and secrets
+.env
+*.env
+.env.*
+secrets/
+*.key
+
+# Runtime workspace data
+workspace/memory/
+workspace/notes/
+workspace/context_reports/
+workspace/training/trajectories.jsonl
+workspace/training/**/*.jsonl
+workspace/training/**/*.json
+workspace/models/
+workspace/evaluation/runs/
+workspace/evaluation/dashboard/
+workspace/evaluation/comparison/
+workspace/evaluation/failure_analysis/
+
+# Model checkpoints / large files
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+
+# Vector database / local indexes
+chroma/
+chroma_db/
+vectorstore/
+*.sqlite3
+*.db
+
+# Logs
+*.log
+logs/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

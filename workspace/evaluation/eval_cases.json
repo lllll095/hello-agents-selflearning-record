@@ -1,0 +1,78 @@
+[
+  {
+    "case_id": "mcp_config_001",
+    "task": "请通过 MCP 查看当前 Paper RAG 的配置，并说明每个配置项的含义。",
+    "task_type": "mcp_resource",
+    "expected_keywords": [
+      "PAPER_RAG_PROJECT_ROOT",
+      "PAPER_RAG_ENGINE_CLASS"
+    ],
+    "required_tools": [
+      "mcp"
+    ],
+    "min_reward": 0.5,
+    "max_latency_seconds": 120,
+    "metadata": {
+      "expected_protocols": [
+        "mcp"
+      ]
+    }
+  },
+  {
+    "case_id": "calculator_001",
+    "task": "请通过 MCP 调用 calculator，计算 12 * 8，并解释过程。",
+    "task_type": "mcp_calculator",
+    "expected_keywords": [
+      "96",
+      "12",
+      "8"
+    ],
+    "required_tools": [
+      "mcp"
+    ],
+    "min_reward": 0.5,
+    "max_latency_seconds": 120,
+    "metadata": {
+      "expected_protocols": [
+        "mcp"
+      ]
+    }
+  },
+  {
+    "case_id": "anp_memory_001",
+    "task": "请通过 ANP 自动找合适的 Agent，查询我的学习偏好。",
+    "task_type": "anp_memory",
+    "expected_keywords": [
+      "偏好",
+      "学习"
+    ],
+    "required_tools": [
+      "anp"
+    ],
+    "min_reward": 0.5,
+    "max_latency_seconds": 120,
+    "metadata": {
+      "expected_protocols": [
+        "anp"
+      ]
+    }
+  },
+  {
+    "case_id": "paper_rag_001",
+    "task": "请基于论文库总结 AI-generated text detection 的主要方法。",
+    "task_type": "paper_rag",
+    "expected_keywords": [
+      "DetectGPT",
+      "watermark",
+      "AI-generated"
+    ],
+    "required_tools": [
+      "paper_rag"
+    ],
+    "min_reward": 0.5,
+    "max_latency_seconds": 240,
+    "metadata": {
+      "is_rag_case": true
+    }
+  }
+]

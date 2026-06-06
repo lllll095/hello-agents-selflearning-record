@@ -1,0 +1,591 @@
+{
+  "run_id": "9f1ade05-9c66-441b-ab4e-ce6f4d3f6964",
+  "created_at": "2026-06-05T16:50:16.852353",
+  "total_cases": 4,
+  "passed_cases": 3,
+  "pass_rate": 0.75,
+  "average_score": 0.9129629629629629,
+  "average_latency": 27.40078991651535,
+  "metadata": {
+    "app_class": "PaperResearchAgentApp",
+    "metric_names": [
+      "answer_length",
+      "keyword_coverage",
+      "required_tool_use",
+      "tool_call_success",
+      "protocol_use",
+      "rag_evidence",
+      "trajectory_efficiency",
+      "reward_threshold",
+      "latency"
+    ]
+  },
+  "results": [
+    {
+      "case": {
+        "case_id": "mcp_config_001",
+        "task": "请通过 MCP 查看当前 Paper RAG 的配置，并说明每个配置项的含义。",
+        "task_type": "mcp_resource",
+        "expected_keywords": [
+          "PAPER_RAG_PROJECT_ROOT",
+          "PAPER_RAG_ENGINE_CLASS"
+        ],
+        "required_tools": [
+          "mcp"
+        ],
+        "min_reward": 0.5,
+        "max_latency_seconds": 120,
+        "metadata": {
+          "expected_protocols": [
+            "mcp"
+          ]
+        }
+      },
+      "answer": "当前 Paper RAG 的配置及其含义如下：\n\n1. **PAPER_RAG_PROJECT_ROOT**  \n   - 配置值示例：`C:\\Users\\22168\\Desktop\\Working\\LLM Week8\\paper-rag-week1`  \n   - 含义：指定了 Paper RAG 项目的根目录路径。这个路径是整个项目代码和资源的基础位置，方便定位和管理项目文件。\n\n2. **PAPER_RAG_ENGINE_RELATIVE_PATH**  \n   - 配置值示例：`src\\rag_engineered.py`  \n   - 含义：指定了核心引擎代码文件相对于项目根目录的路径。该文件包含了 Paper RAG 的主要实现逻辑，是系统运行的关键代码入口。\n\n3. **PAPER_RAG_ENGINE_CLASS**  \n   - 配置值示例：`EngineeredRAG`  \n   - 含义：指定了在引擎代码文件中负责实现 Paper RAG 功能的核心类名。该类封装了检索、阅读和回答等核心功能，是系统的核心组件。\n\n这三个配置项共同指明了 Paper RAG 项目的代码位置和核心引擎类，方便您进行后续的开发、调试和扩展。",
+      "metric_results": [
+        {
+          "metric_name": "answer_length",
+          "score": 1.0,
+          "passed": true,
+          "details": {
+            "answer_length": 528,
+            "min_chars": 30
+          }
+        },
+        {
+          "metric_name": "keyword_coverage",
+          "score": 1.0,
+          "passed": true,
+          "details": {
+            "expected_keywords": [
+              "PAPER_RAG_PROJECT_ROOT",
+              "PAPER_RAG_ENGINE_CLASS"
+            ],
+            "matched_keywords": [
+              "PAPER_RAG_PROJECT_ROOT",
+              "PAPER_RAG_ENGINE_CLASS"
+            ],
+            "pass_threshold": 0.6
+          }
+        },
+        {
+          "metric_name": "required_tool_use",
+          "score": 0.0,
+          "passed": false,
+          "details": {
+            "required_tools": [
+              "mcp"
+            ],
+            "used_tools": [],
+            "matched_tools": []
+          }
+        },
+        {
+          "metric_name": "tool_call_success",
+          "score": 0.8,
+          "passed": true,
+          "details": {
+            "tool_step_count": 0,
+            "note": "No tool steps parsed. This may be fine for non-tool tasks."
+          }
+        },
+        {
+          "metric_name": "protocol_use",
+          "score": 0.0,
+          "passed": false,
+          "details": {
+            "expected_protocols": [
+              "mcp"
+            ],
+            "used_protocols": [],
+            "matched_protocols": [],
+            "used_tools": []
+          }
+        },
+        {
+          "metric_name": "rag_evidence",
+          "score": 0.4,
+          "passed": false,
+          "details": {
+            "used_evidence_tool": false,
+            "used_tools": [],
+            "matched_evidence_markers": [
+              "检索"
+            ]
+          }
+        },
+        {
+          "metric_name": "trajectory_efficiency",
+          "score": 1.0,
+          "passed": true,
+          "details": {
+            "step_count": 0,
+            "ideal_max_steps": 4,
+            "hard_max_steps": 8
+          }
+        },
+        {
+          "metric_name": "reward_threshold",
+          "score": 1.0,
+          "passed": true,
+          "details": {
+            "min_reward": 0.5,
+            "reward": 0.7000000000000001
+          }
+        },
+        {
+          "metric_name": "latency",
+          "score": 1.0,
+          "passed": true,
+          "details": {
+            "latency_seconds": 9.00985860824585,
+            "max_latency_seconds": 120
+          }
+        }
+      ],
+      "success": true,
+      "error": null,
+      "latency_seconds": 9.00985860824585,
+      "trajectory_id": "bc3163da-bc00-44ff-ae27-7db6b02b9336",
+      "reward": 0.7000000000000001,
+      "used_tools": [],
+      "average_score": 0.6888888888888888,
+      "passed": false,
+      "created_at": "2026-06-05T16:48:36.257048"
+    },
+    {
+      "case": {
+        "case_id": "calculator_001",
+        "task": "请通过 MCP 调用 calculator，计算 12 * 8，并解释过程。",
+        "task_type": "mcp_calculator",
+        "expected_keywords": [
+          "96",
+          "12",
+          "8"
+        ],
+        "required_tools": [
+          "mcp"
+        ],
+        "min_reward": 0.5,
+        "max_latency_seconds": 120,
+        "metadata": {
+          "expected_protocols": [
+            "mcp"
+          ]
+        }
+      },
+      "answer": "12 乘以 8 的计算结果是 96。计算过程是乘法的基本定义，即将数字 12 重复加 8 次，或者将数字 8 重复加 12 次，这样得到的结果是 96。乘法是一种简便的重复加法运算方式，通过一次运算即可得到结果，而不需要逐次相加。",
+      "metric_results": [
+        {
+          "metric_name": "answer_length",
+          "score": 1.0,
+          "passed": true,
+          "details": {
+            "answer_length": 115,
+            "min_chars": 30
+          }
+        },
+        {
+          "metric_name": "keyword_coverage",
+          "score": 1.0,
+          "passed": true,
+          "details": {
+            "expected_keywords": [
+              "96",
+              "12",
+              "8"
+            ],
+            "matched_keywords": [
+              "96",
+              "12",
+              "8"
+            ],
+            "pass_threshold": 0.6
+          }
+        },
+        {
+          "metric_name": "required_tool_use",
+          "score": 1.0,
+          "passed": true,
+          "details": {
+            "required_tools": [
+              "mcp"
+            ],
+            "used_tools": [
+              "mcp"
+            ],
+            "matched_tools": [
+              "mcp"
+            ]
+          }
+        },
+        {
+          "metric_name": "tool_call_success",
+          "score": 1.0,
+          "passed": true,
+          "details": {
+            "tool_step_count": 1,
+            "successful_step_count": 1,
+            "failed_step_count": 0,
+            "failed_actions": [],
+            "pass_threshold": 0.8
+          }
+        },
+        {
+          "metric_name": "protocol_use",
+          "score": 1.0,
+          "passed": true,
+          "details": {
+            "expected_protocols": [
+              "mcp"
+            ],
+            "used_protocols": [
+              "mcp"
+            ],
+            "matched_protocols": [
+              "mcp"
+            ],
+            "used_tools": [
+              "mcp"
+            ]
+          }
+        },
+        {
+          "metric_name": "rag_evidence",
+          "score": 1.0,
+          "passed": true,
+          "details": {
+            "note": "Not a RAG or paper case."
+          }
+        },
+        {
+          "metric_name": "trajectory_efficiency",
+          "score": 1.0,
+          "passed": true,
+          "details": {
+            "step_count": 1,
+            "ideal_max_steps": 4,
+            "hard_max_steps": 8
+          }
+        },
+        {
+          "metric_name": "reward_threshold",
+          "score": 1.0,
+          "passed": true,
+          "details": {
+            "min_reward": 0.5,
+            "reward": 0.78
+          }
+        },
+        {
+          "metric_name": "latency",
+          "score": 1.0,
+          "passed": true,
+          "details": {
+            "latency_seconds": 8.752124071121216,
+            "max_latency_seconds": 120
+          }
+        }
+      ],
+      "success": true,
+      "error": null,
+      "latency_seconds": 8.752124071121216,
+      "trajectory_id": "bd9e4753-c1d1-4f3d-ab4b-29192f6291fc",
+      "reward": 0.78,
+      "used_tools": [
+        "mcp"
+      ],
+      "average_score": 1.0,
+      "passed": true,
+      "created_at": "2026-06-05T16:48:45.010177"
+    },
+    {
+      "case": {
+        "case_id": "anp_memory_001",
+        "task": "请通过 ANP 自动找合适的 Agent，查询我的学习偏好。",
+        "task_type": "anp_memory",
+        "expected_keywords": [
+          "偏好",
+          "学习"
+        ],
+        "required_tools": [
+          "anp"
+        ],
+        "min_reward": 0.5,
+        "max_latency_seconds": 120,
+        "metadata": {
+          "expected_protocols": [
+            "anp"
+          ]
+        }
+      },
+      "answer": "您的学习偏好是喜欢循序渐进的中文讲解方式，并且希望在讲解中代码部分能够配有详细的解释。这样的学习方式可以帮助您更好地理解和掌握内容。如果您有具体的学习需求或问题，我会按照您的偏好为您详细解答。",
+      "metric_results": [
+        {
+          "metric_name": "answer_length",
+          "score": 1.0,
+          "passed": true,
+          "details": {
+            "answer_length": 96,
+            "min_chars": 30
+          }
+        },
+        {
+          "metric_name": "keyword_coverage",
+          "score": 1.0,
+          "passed": true,
+          "details": {
+            "expected_keywords": [
+              "偏好",
+              "学习"
+            ],
+            "matched_keywords": [
+              "偏好",
+              "学习"
+            ],
+            "pass_threshold": 0.6
+          }
+        },
+        {
+          "metric_name": "required_tool_use",
+          "score": 1.0,
+          "passed": true,
+          "details": {
+            "required_tools": [
+              "anp"
+            ],
+            "used_tools": [
+              "anp",
+              "a2a"
+            ],
+            "matched_tools": [
+              "anp"
+            ]
+          }
+        },
+        {
+          "metric_name": "tool_call_success",
+          "score": 1.0,
+          "passed": true,
+          "details": {
+            "tool_step_count": 2,
+            "successful_step_count": 2,
+            "failed_step_count": 0,
+            "failed_actions": [],
+            "pass_threshold": 0.8
+          }
+        },
+        {
+          "metric_name": "protocol_use",
+          "score": 1.0,
+          "passed": true,
+          "details": {
+            "expected_protocols": [
+              "anp"
+            ],
+            "used_protocols": [
+              "anp",
+              "a2a"
+            ],
+            "matched_protocols": [
+              "anp"
+            ],
+            "used_tools": [
+              "anp",
+              "a2a"
+            ]
+          }
+        },
+        {
+          "metric_name": "rag_evidence",
+          "score": 1.0,
+          "passed": true,
+          "details": {
+            "note": "Not a RAG or paper case."
+          }
+        },
+        {
+          "metric_name": "trajectory_efficiency",
+          "score": 1.0,
+          "passed": true,
+          "details": {
+            "step_count": 2,
+            "ideal_max_steps": 4,
+            "hard_max_steps": 8
+          }
+        },
+        {
+          "metric_name": "reward_threshold",
+          "score": 1.0,
+          "passed": true,
+          "details": {
+            "min_reward": 0.5,
+            "reward": 0.78
+          }
+        },
+        {
+          "metric_name": "latency",
+          "score": 1.0,
+          "passed": true,
+          "details": {
+            "latency_seconds": 12.041026592254639,
+            "max_latency_seconds": 120
+          }
+        }
+      ],
+      "success": true,
+      "error": null,
+      "latency_seconds": 12.041026592254639,
+      "trajectory_id": "9d59837a-facd-448e-8ad5-63bf32d4b30d",
+      "reward": 0.78,
+      "used_tools": [
+        "anp",
+        "a2a"
+      ],
+      "average_score": 1.0,
+      "passed": true,
+      "created_at": "2026-06-05T16:48:57.051204"
+    },
+    {
+      "case": {
+        "case_id": "paper_rag_001",
+        "task": "请基于论文库总结 AI-generated text detection 的主要方法。",
+        "task_type": "paper_rag",
+        "expected_keywords": [
+          "DetectGPT",
+          "watermark",
+          "AI-generated"
+        ],
+        "required_tools": [
+          "paper_rag"
+        ],
+        "min_reward": 0.5,
+        "max_latency_seconds": 240,
+        "metadata": {
+          "is_rag_case": true
+        }
+      },
+      "answer": "基于论文库和相关研究，AI生成文本检测的主要方法可以总结为以下几大类：\n\n1. **水印技术（Watermarking）**  \n   - 在大型语言模型（LLM）生成文本的过程中嵌入隐形且可检测的标记或模式。  \n   - 该方法依赖模型开发者的合作，属于“白盒”范畴，适合源头控制和生成文本溯源。  \n   - 优点是检测准确且高效，但受限于模型开发者的配合。\n\n2. **事后检测（Post-hoc Detection）**  \n   - 不依赖模型开发者，适用范围广泛，是当前研究和应用的主流方向。  \n   - 主要包括以下子类：\n\n   (1) **监督学习检测器（Supervised Detectors）**  \n       - 传统机器学习方法：基于词袋模型（Bag-of-Words）、TF-IDF 特征，结合逻辑回归、随机森林、支持向量机（SVM）等分类器。  \n       - 深度学习方法：利用序列模型如长短期记忆网络（LSTM）、门控循环单元（GRU）、卷积神经网络（CNN）等对文本序列进行建模和分类。  \n       - 预训练变换器微调：基于 BERT、RoBERTa 等预训练语言模型进行微调，显著提升检测效果，成为主流方法。\n\n   (2) **零样本或无监督检测（Zero-shot/Unsupervised Detection）**  \n       - 利用预训练语言模型的内在特性，无需特定训练样本即可检测新型或未知生成模型的文本。  \n       - 典型方法包括：  \n         - 困惑度（Perplexity）分析，如 DetectGPT、Sniffer 等，通过语言模型对文本的概率分布进行评估。  \n         - 扰动分析（Perturbation-based）方法，分析文本概率的变化。  \n         - 能量基模型（Energy-Based Models, EBMs），结合负采样技术提高泛化能力。  \n         - 拓扑数据分析（Topological Data Analysis, TDA），对变换器注意力图进行拓扑结构分析。  \n         - 结构化搜索与线性分类，如 Ghostbuster 方法，利用弱语言模型的词概率进行检测。\n\n3. **检测粒度与泛化能力**  \n   - 检测任务可在不同粒度上进行，如句子级别与文档级别。  \n   - 研究也关注检测的泛化能力，尤其是对未见过的生成模型的检测效果。\n\n总结：  \n水印技术适合模型开发者主动嵌入标记，检测准确但依赖合作；事后检测方法多样且灵活，涵盖传统机器学习、深度学习和无监督策略，是当前主流研究方向。零样本和无监督方法为应对新兴生成模型提供了有效手段。未来研究重点包括提升检测的细粒度能力和跨模型泛化能力。\n\n如果需要，我可以进一步提供各类方法的具体论文和技术细节。",
+      "metric_results": [
+        {
+          "metric_name": "answer_length",
+          "score": 1.0,
+          "passed": true,
+          "details": {
+            "answer_length": 1225,
+            "min_chars": 30
+          }
+        },
+        {
+          "metric_name": "keyword_coverage",
+          "score": 0.6666666666666666,
+          "passed": true,
+          "details": {
+            "expected_keywords": [
+              "DetectGPT",
+              "watermark",
+              "AI-generated"
+            ],
+            "matched_keywords": [
+              "DetectGPT",
+              "watermark"
+            ],
+            "pass_threshold": 0.6
+          }
+        },
+        {
+          "metric_name": "required_tool_use",
+          "score": 1.0,
+          "passed": true,
+          "details": {
+            "required_tools": [
+              "paper_rag"
+            ],
+            "used_tools": [
+              "paper_rag"
+            ],
+            "matched_tools": [
+              "paper_rag"
+            ]
+          }
+        },
+        {
+          "metric_name": "tool_call_success",
+          "score": 1.0,
+          "passed": true,
+          "details": {
+            "tool_step_count": 1,
+            "successful_step_count": 1,
+            "failed_step_count": 0,
+            "failed_actions": [],
+            "pass_threshold": 0.8
+          }
+        },
+        {
+          "metric_name": "protocol_use",
+          "score": 1.0,
+          "passed": true,
+          "details": {
+            "note": "No expected protocol configured or inferred."
+          }
+        },
+        {
+          "metric_name": "rag_evidence",
+          "score": 1.0,
+          "passed": true,
+          "details": {
+            "used_evidence_tool": true,
+            "used_tools": [
+              "paper_rag"
+            ],
+            "matched_evidence_markers": [
+              "论文",
+              "论文库",
+              "DetectGPT",
+              "watermark"
+            ]
+          }
+        },
+        {
+          "metric_name": "trajectory_efficiency",
+          "score": 1.0,
+          "passed": true,
+          "details": {
+            "step_count": 1,
+            "ideal_max_steps": 4,
+            "hard_max_steps": 8
+          }
+        },
+        {
+          "metric_name": "reward_threshold",
+          "score": 1.0,
+          "passed": true,
+          "details": {
+            "min_reward": 0.5,
+            "reward": 1.0
+          }
+        },
+        {
+          "metric_name": "latency",
+          "score": 1.0,
+          "passed": true,
+          "details": {
+            "latency_seconds": 79.8001503944397,
+            "max_latency_seconds": 240
+          }
+        }
+      ],
+      "success": true,
+      "error": null,
+      "latency_seconds": 79.8001503944397,
+      "trajectory_id": "386a0b63-7362-46d2-8259-a901cf9e1fbd",
+      "reward": 1.0,
+      "used_tools": [
+        "paper_rag"
+      ],
+      "average_score": 0.9629629629629629,
+      "passed": true,
+      "created_at": "2026-06-05T16:50:16.852353"
+    }
+  ]
+}
